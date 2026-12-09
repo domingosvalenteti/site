@@ -3,18 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>rclone-backup</title>
+<title>Virtel Consult — Consultoria em redes para provedores</title>
+<meta name="description" content="Consultoria em redes para provedores de internet: roteamento e borda, FTTH/GPON, monitoramento com Zabbix e Grafana, segurança e automação de NOC.">
+<meta property="og:title" content="Virtel Consult — Consultoria em redes para provedores">
+<meta property="og:description" content="Roteamento e borda, FTTH/GPON, monitoramento, segurança e automação de NOC para provedores de internet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.virtelconsult.com.br/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230369a1'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
-  h1 { font-size: 1.6rem; }
-  a { color: #1a5fb4; }
+  :root {
+    --azul-900: #082f49;
+    --azul-800: #0c4a6e;
+    --azul-700: #075985;
+    --azul-600: #0369a1;
+    --azul-500: #0284c7;
+    --azul-100: #e0f2fe;
+    --azul-50:  #f0f9ff;
+    --texto: #0f172a;
+    --texto-2: #475569;
+    --borda: #e2e8f0;
+    --verde-wa: #25D366;
+    --raio: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    line-height: 1.6;
+    background: #fff;
+  }
+  a { color: var(--azul-600); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Topo */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(8, 47, 73, .92);
+    backdrop-filter: blur(8px);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .marca { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; }
+  .marca svg { width: 2rem; height: 2rem; }
+  .marca span { font-weight: 400; color: #7dd3fc; }
+  nav a { color: #cbe7f8; text-decoration: none; margin-left: 1.5rem; font-size: .95rem; }
+  nav a:hover { color: #fff; }
+
+  /* Abertura */
+  .hero {
+    background: radial-gradient(1200px 500px at 85% -10%, #0369a1 0%, transparent 60%),
+                linear-gradient(160deg, var(--azul-900) 0%, var(--azul-800) 100%);
+    color: #fff;
+    padding: 6rem 0 6.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .rede { position: absolute; right: -4rem; top: 1rem; width: 34rem; opacity: .22; pointer-events: none; }
+  .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; margin: 0 0 1.2rem; max-width: 40rem; letter-spacing: -.02em; }
+  .hero p { font-size: 1.15rem; color: #cbe7f8; max-width: 36rem; margin: 0 0 2.2rem; }
+  .selo { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #7dd3fc; margin-bottom: 1rem; }
+  .botoes { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1rem;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-wa { background: var(--verde-wa); color: #053b1f; }
+  .btn-wa:hover { background: #2ee374; }
+  .btn-sec { border: 1px solid rgba(255,255,255,.35); color: #fff; }
+  .btn-sec:hover { background: rgba(255,255,255,.08); }
+  .btn svg { width: 1.2rem; height: 1.2rem; }
+
+  /* Seções */
+  section { padding: 5rem 0; }
+  .titulo { max-width: 40rem; margin-bottom: 2.8rem; }
+  .titulo small { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--azul-600); margin-bottom: .5rem; }
+  .titulo h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 .8rem; line-height: 1.2; letter-spacing: -.015em; }
+  .titulo p { color: var(--texto-2); margin: 0; font-size: 1.05rem; }
+
+  /* Serviços */
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.25rem; }
+  .card {
+    border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.6rem;
+    background: #fff; transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { border-color: #bae6fd; box-shadow: 0 8px 24px -12px rgba(3,105,161,.25); }
+  .icone { width: 2.6rem; height: 2.6rem; border-radius: 10px; background: var(--azul-100); color: var(--azul-600); display: grid; place-items: center; margin-bottom: 1rem; }
+  .icone svg { width: 1.4rem; height: 1.4rem; }
+  .card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+  .card p { margin: 0 0 .8rem; color: var(--texto-2); font-size: .97rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tags span { font-size: .78rem; background: var(--azul-50); color: var(--azul-700); border: 1px solid #d6eefb; padding: .1rem .55rem; border-radius: 999px; }
+
+  /* Como funciona */
+  .faixa { background: var(--azul-50); border-top: 1px solid #dbeefa; border-bottom: 1px solid #dbeefa; }
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; counter-reset: passo; }
+  .passo { position: relative; padding-left: 3.4rem; }
+  .passo::before {
+    counter-increment: passo; content: counter(passo);
+    position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: var(--azul-600); color: #fff; font-weight: 700; display: grid; place-items: center;
+  }
+  .passo h3 { margin: .2rem 0 .4rem; font-size: 1.08rem; }
+  .passo p { margin: 0; color: var(--texto-2); font-size: .97rem; }
+
+  /* Diferenciais */
+  .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 3rem; max-width: 52rem; list-style: none; padding: 0; margin: 0; }
+  .lista li { display: flex; gap: .75rem; align-items: flex-start; }
+  .lista svg { flex: none; width: 1.3rem; height: 1.3rem; color: var(--azul-600); margin-top: .2rem; }
+  .lista strong { display: block; }
+  .lista span { color: var(--texto-2); font-size: .95rem; }
+
+  /* Contato */
+  .contato { background: linear-gradient(160deg, var(--azul-800), var(--azul-900)); color: #fff; border-radius: 20px; padding: 3rem; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+  .contato h2 { margin: 0 0 .6rem; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+  .contato p { margin: 0; color: #cbe7f8; }
+  .contato .botoes { justify-content: flex-end; }
+
+  footer { padding: 2.5rem 0; color: var(--texto-2); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer a { color: var(--texto-2); }
+
+  @media (max-width: 720px) {
+    nav { display: none; }
+    .hero { padding: 4rem 0 4.5rem; }
+    .hero .rede { width: 24rem; right: -8rem; opacity: .15; }
+    section { padding: 3.5rem 0; }
+    .contato { grid-template-columns: 1fr; padding: 2rem; }
+    .contato .botoes { justify-content: flex-start; }
+    .lista { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .card { transition: none; }
+  }
 </style>
 </head>
 <body>
-<h1>rclone-backup</h1>
-<p>Aplicativo de uso pessoal, usado só pelo dono deste domínio para fazer o backup do
-próprio computador na própria conta do Google Drive.</p>
-<p>O aplicativo não é oferecido ao público e não atende outros usuários.</p>
-<p><a href="privacidade.html">Política de privacidade</a></p>
+
+<header>
+  <div class="wrap">
+    <a class="marca" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0284c7"/><path d="M8 9l8 15 8-15" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Virtel <span>Consult</span>
+    </a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <!-- desenho de fundo: topologia de rede -->
+    <svg class="rede" viewBox="0 0 400 300" fill="none" stroke="#7dd3fc" stroke-width="1.5" aria-hidden="true">
+      <path d="M60 60 L180 40 L320 80 L360 190 L250 250 L120 230 L40 160 Z M180 40 L200 140 L320 80 M200 140 L360 190 M200 140 L250 250 M200 140 L120 230 M200 140 L40 160 M60 60 L200 140"/>
+      <g fill="#7dd3fc" stroke="none">
+        <circle cx="60" cy="60" r="6"/><circle cx="180" cy="40" r="6"/><circle cx="320" cy="80" r="6"/>
+        <circle cx="360" cy="190" r="6"/><circle cx="250" cy="250" r="6"/><circle cx="120" cy="230" r="6"/>
+        <circle cx="40" cy="160" r="6"/><circle cx="200" cy="140" r="10"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <span class="selo">Consultoria em redes para provedores · Todo o Brasil</span>
+      <h1>Rede estável, NOC enxergando tudo e menos incêndio para apagar.</h1>
+      <p>Diagnóstico, projeto e execução em roteamento, FTTH, monitoramento e segurança para provedores de internet — feitos por quem vive a operação de um provedor no dia a dia.</p>
+      <div class="botoes">
+        <a class="btn btn-wa" href="https://wa.me/5591985459790?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Virtel%20Consult." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a class="btn btn-sec" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="titulo">
+        <small>Serviços</small>
+        <h2>Do core ao cliente final</h2>
+        <p>Atuação pontual em um problema específico ou acompanhamento contínuo da sua rede.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l4 4M18 6l-4 4M6 18l4-4M18 18l-4-4"/></svg></div>
+          <h3>Roteamento e borda</h3>
+          <p>Diagnóstico e ajuste da borda: sessões BGP, políticas de anúncio, OSPF, CGNAT e IPv6. Correção de loops, rotas assimétricas e gargalos.</p>
+          <div class="tags"><span>BGP</span><span>OSPF</span><span>CGNAT</span><span>IPv6</span><span>MikroTik</span></div>
+        </article>
+        <article class="card">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+          <h3>Monitoramento e NOC</h3>
+          <p>Implantação de Zabbix e Grafana com templates para OLTs, roteadores e servidores, painéis de parede para o NOC e alertas no Telegram.</p>
+          <div class="tags"><span>Zabbix</span><span>Grafana</span><span>SNMP</span><span>Alertas</span></div>
+        </article>
+        <article class="card">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3-6 7-6 10 0s7 6 10 0"/><path d="M2 6c3-3 7-3 10 0s7 3 10 0" opacity=".5"/><path d="M2 18c3-3 7-3 10 0s7 3 10 0" opacity=".5"/></svg></div>
+          <h3>FTTH e GPON</h3>
+          <p>Migração de OLTs entre fabricantes com mínimo de indisponibilidade, padronização de provisionamento e scripts de operação das PONs.</p>
+          <div class="tags"><span>GPON</span><span>OLT</span><span>Migração</span><span>Provisionamento</span></div>
+        </article>
+        <article class="card">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Segurança e hardening</h3>
+          <p>Revisão de acessos e firewall, bloqueio de força bruta, hardening de roteadores e servidores, e apoio na resposta a incidentes.</p>
+          <div class="tags"><span>Firewall</span><span>Auditoria</span><span>Incidentes</span></div>
+        </article>
+        <article class="card">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div>
+          <h3>Automação e ferramentas</h3>
+          <p>Scripts e sistemas sob medida para o NOC: coleta de dados de equipamentos, relatórios automáticos e integrações entre sistemas.</p>
+          <div class="tags"><span>Python</span><span>Go</span><span>APIs</span><span>Linux</span></div>
+        </article>
+        <article class="card">
+          <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></div>
+          <h3>Documentação e inventário</h3>
+          <p>Inventário de rede no NetBox, mapas de topologia e documentação de POPs, para que o conhecimento fique na empresa e não na cabeça de uma pessoa.</p>
+          <div class="tags"><span>NetBox</span><span>Topologia</span><span>POPs</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" class="faixa">
+    <div class="wrap">
+      <div class="titulo">
+        <small>Como funciona</small>
+        <h2>Primeiro entender, depois mexer</h2>
+        <p>Nenhuma mudança em produção sem diagnóstico, plano e janela combinados.</p>
+      </div>
+      <div class="passos">
+        <div class="passo">
+          <h3>Diagnóstico</h3>
+          <p>Levantamento da rede e dos sintomas, com acesso somente leitura. Você recebe um relatório com os problemas e as prioridades.</p>
+        </div>
+        <div class="passo">
+          <h3>Plano</h3>
+          <p>Proposta com o que fazer, o risco de cada mudança, o plano de retorno e a janela de manutenção.</p>
+        </div>
+        <div class="passo">
+          <h3>Execução e acompanhamento</h3>
+          <p>Mudanças aplicadas na janela combinada, validação depois de cada passo e documentação do que foi feito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="titulo">
+        <small>Por que a Virtel</small>
+        <h2>Experiência de operação, não só de teoria</h2>
+      </div>
+      <ul class="lista">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <div><strong>Vivência de provedor</strong><span>Quem atende gerencia a rede de um provedor regional no dia a dia.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <div><strong>Segurança em primeiro lugar</strong><span>Acesso mínimo, nada de credencial compartilhada e tudo registrado.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <div><strong>Entrega documentada</strong><span>Relatório e documentação em cada trabalho, prontos para a sua equipe.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          <div><strong>Atendimento em todo o Brasil</strong><span>Trabalho remoto por VPN, com visitas presenciais quando o projeto pede.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contato" style="padding-top: 0">
+    <div class="wrap">
+      <div class="contato">
+        <div>
+          <h2>Vamos conversar sobre a sua rede?</h2>
+          <p>Conte o que está acontecendo. A primeira conversa é sem compromisso.</p>
+        </div>
+        <div class="botoes">
+          <a class="btn btn-wa" href="https://wa.me/5591985459790?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Virtel%20Consult." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn btn-sec" href="mailto:comercial@virtelconsult.com.br">E-mail</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Virtel Consult · Atendimento em todo o Brasil · <a href="mailto:comercial@virtelconsult.com.br">comercial@virtelconsult.com.br</a></span>
+    <span><a href="privacidade.html">Privacidade</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
